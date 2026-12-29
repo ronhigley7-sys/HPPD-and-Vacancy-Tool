@@ -161,7 +161,7 @@
             </div>
             <div class="field"><label>FTE</label><input id="f_fte" type="number" step="0.05" value="0.9"></div>
           </div>
-          <div class="field" id="f_contractWrap"><label>Contract # (travelers only)</label><input id="f_contract" placeholder="e.g. 48195"></div>
+          <div class="field" id="f_contractWrap"><label>Contract # (travelers only)</label><input id="f_contract" placeholder="e.g. 12345"></div>
         </div>
         <div>
           <div class="row2">
@@ -316,6 +316,7 @@ function fmtFTE(v){ return (Math.round(v*100)/100).toString(); }
 let DATA = null;
 let editingRN = null, editingCA = null, editingLPN = null;
 
+// Roster data lives only in Supabase. Never put staff names in this file.
 const SEED = {
   budgetedFTE: 29.1,
   avgCensus: 24,
@@ -324,41 +325,10 @@ const SEED = {
   lpn: [],
   dailyLog: [],
   syncExclusions: [],
-  staff: [
-    {id:'s1',name:'Howe, Ashlea',shift:'day',fte:0.9,start:null,end:null,archived:false},
-    {id:'s2',name:'Burkhart, Danielle',shift:'day',fte:0.9,start:null,end:null,archived:false},
-    {id:'s3',name:'Dietrich, Sherry',shift:'day',fte:0.9,start:'2027-01-03',end:null,archived:false,note:'Transfer in'},
-    {id:'s4',name:'Robinson, Miranda',shift:'night',fte:0.9,start:null,end:null,archived:false},
-    {id:'s5',name:'Muller, Laurel',shift:'night',fte:0.9,start:null,end:null,archived:false},
-    {id:'s6',name:'Condame, Robin',shift:'night',fte:0.9,start:null,end:null,archived:false},
-    {id:'s7',name:'Knight, Robin',shift:'night',fte:0.9,start:null,end:null,archived:false},
-    {id:'s8',name:'Caswell, Kaleigh',shift:'night',fte:0.9,start:null,end:'2026-10-03',archived:false},
-    {id:'s9',name:'Jones, Sam',shift:'night',fte:0.9,start:null,end:null,archived:false}
-  ],
-  travelers: [
-    {id:'t1',name:'Hunsinger, Jennifer',shift:'day',fte:0.9,contract:'',start:'2026-05-15',end:'2026-09-24',archived:false,preceptor:''},
-    {id:'t2',name:'Mujnzo, Jennell',shift:'day',fte:0.9,contract:'',start:'2026-06-07',end:'2026-09-05',archived:false,preceptor:''},
-    {id:'t3',name:'Reyes, Maria',shift:'day',fte:0.9,contract:'',start:'2026-06-21',end:'2026-09-19',archived:false,preceptor:''},
-    {id:'t4',name:'Schermerhorn, Megan',shift:'day',fte:0.9,contract:'',start:'2026-06-21',end:'2026-10-01',archived:false,preceptor:''},
-    {id:'t5',name:'Weaver, Casie',shift:'day',fte:0.9,contract:'',start:'2026-05-24',end:'2026-09-05',archived:false,preceptor:''},
-    {id:'t6',name:'Woodruff, Lisa',shift:'day',fte:0.9,contract:'',start:'2026-06-21',end:'2026-10-24',archived:false,preceptor:''},
-    {id:'t7',name:'Morisseau, Tatiana',shift:'day',fte:0.9,contract:'48195',start:'2026-09-13',end:'2026-12-12',archived:false,preceptor:'',note:'Start date corrected from illegible 9/31 entry — confirm'},
-    {id:'t8',name:'McGowan, Sidney',shift:'day',fte:0.9,contract:'48185',start:'2026-09-06',end:'2026-12-05',archived:false,preceptor:''},
-    {id:'t9',name:'Grinmanis, Stephanie',shift:'day',fte:0.9,contract:'42653',start:'2026-09-13',end:'2026-12-12',archived:false,preceptor:''},
-    {id:'t10',name:'Johnson, Dawn',shift:'day',fte:0.9,contract:'48196',start:'2026-09-20',end:'2026-12-19',archived:false,preceptor:''},
-    {id:'t11',name:'Miller, Toni',shift:'day',fte:0.9,contract:'48186',start:null,end:null,archived:false,preceptor:'',note:'Dates missing on original sheet — needs confirmation'},
-    {id:'t12',name:'(Name unknown — contract 42654)',shift:'day',fte:0.9,contract:'42654',start:null,end:null,archived:false,preceptor:'',note:'Name and dates missing on original sheet — needs confirmation'},
-    {id:'t13',name:'Estenor, Earl',shift:'night',fte:0.9,contract:'37015',start:'2026-06-21',end:'2026-12-19',archived:false,preceptor:''},
-    {id:'t14',name:'Hanyon, Sean',shift:'night',fte:0.9,contract:'',start:'2026-05-31',end:'2026-11-07',archived:false,preceptor:''},
-    {id:'t15',name:'Romero, Jonelyn',shift:'night',fte:0.9,contract:'',start:'2026-06-07',end:'2026-09-05',archived:false,preceptor:''},
-    {id:'t16',name:'Shea, Kendra',shift:'night',fte:0.9,contract:'',start:'2026-07-19',end:'2026-10-17',archived:false,preceptor:''},
-    {id:'t17',name:'Wingler, Matthew',shift:'night',fte:0.9,contract:'',start:'2026-04-26',end:'2026-10-24',archived:false,preceptor:''},
-    {id:'t18',name:'Wright, Ciera',shift:'night',fte:0.9,contract:'',start:'2026-06-21',end:'2026-09-19',archived:false,preceptor:''},
-    {id:'t19',name:'Briceno, Ludwing',shift:'night',fte:0.9,contract:'48197',start:'2026-09-13',end:'2026-12-12',archived:false,preceptor:''},
-    {id:'t20',name:'Dukerich, Jillian',shift:'night',fte:0.9,contract:'48188',start:'2026-09-13',end:'2026-12-12',archived:false,preceptor:''},
-    {id:'t21',name:'Finkbeiner, SaVanna',shift:'night',fte:0.9,contract:'48187',start:'2026-09-13',end:'2026-12-12',archived:false,preceptor:''}
-  ]
+  staff: [],
+  travelers: []
 };
+let loadFailed = false;
 
 function sbHeaders(extra){
   return Object.assign({
@@ -388,14 +358,15 @@ async function loadData(){
       }
     }
   }catch(e){ /* fall through to seed */ }
+  loadFailed = true;
   DATA = JSON.parse(JSON.stringify(SEED));
-  await saveData();
-  if(sync) sync.textContent = 'Initialized in Supabase';
+  if(sync) sync.textContent = 'Could not load the roster. Nothing will be saved. Refresh to try again.';
 }
 
 async function saveData(statusElId){
   const s = statusElId ? document.getElementById(statusElId) : null;
   const sync = document.getElementById('syncStatus');
+  if(loadFailed){ if(s) s.textContent = 'Not saved: roster did not load. Refresh first.'; return; }
   if(s) s.textContent = 'Saving…';
   try{
     const res = await fetch(SUPABASE_URL + '/rest/v1/roster_3b3c?on_conflict=id', {
